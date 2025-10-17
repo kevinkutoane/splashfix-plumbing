@@ -3,84 +3,434 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SplashFix Plumbing</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-</head>
-<body class="font-sans text-gray-800">
+  <title>SplashFix Plumbing - Professional Plumbing Services</title>
+  <meta name="description" content="SplashFix Plumbing offers 24/7 emergency plumbing, leak repairs, drain cleaning, and installations. Fast, reliable, and affordable service." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" href="images/plumb_logo.jpg" type="image/jpeg" />
 
-  <!-- Header -->
-  <header class="bg-cyan-600 text-white shadow-lg sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto flex items-center justify-between p-4">
-      <div class="flex items-center space-x-3">
-        <img src="images/plumb_logo.jpg" alt="SplashFix Plumbing Logo" class="w-14 h-14 rounded-full shadow-md border-2 border-white">
-        <h1 class="text-2xl font-bold tracking-wide">SplashFix Plumbing</h1>
-      </div>
-      <nav class="space-x-6 hidden md:flex">
-        <a href="#home" class="hover:text-yellow-300 transition">Home</a>
-        <a href="#services" class="hover:text-yellow-300 transition">Services</a>
-        <a href="#about" class="hover:text-yellow-300 transition">About</a>
-        <a href="#contact" class="hover:text-yellow-300 transition">Contact</a>
+  <!-- Open Graph -->
+  <meta property="og:title" content="SplashFix Plumbing" />
+  <meta property="og:description" content="24/7 emergency plumbing, leak repairs, drain cleaning, and installations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/plumber.jpg" />
+  <meta property="og:url" content="/" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SplashFix Plumbing" />
+  <meta name="twitter:description" content="24/7 emergency plumbing, leak repairs, drain cleaning, and installations." />
+  <meta name="twitter:image" content="images/plumber.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+  <script>
+    // Scroll Navbar Effect
+    window.addEventListener("scroll", () => {
+      const header = document.querySelector("header");
+      if (window.scrollY > 50) {
+        header.classList.add("bg-white/95", "backdrop-blur-md", "shadow-lg");
+      } else {
+        header.classList.remove("bg-white/95", "backdrop-blur-md", "shadow-lg");
+      }
+    });
+
+    // Mobile menu toggle
+    function toggleMenu() {
+      const menu = document.getElementById("mobile-menu");
+      menu.classList.toggle("hidden");
+    }
+
+    // Back to top visibility
+    window.addEventListener("scroll", () => {
+      const toTop = document.getElementById("to-top");
+      if (!toTop) return;
+      if (window.scrollY > 400) {
+        toTop.classList.remove("opacity-0", "pointer-events-none");
+      } else {
+        toTop.classList.add("opacity-0", "pointer-events-none");
+      }
+    });
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Plumber",
+    "name": "SplashFix Plumbing",
+    "image": "/images/plumber.jpg",
+    "url": "/",
+    "telephone": "+1-555-123-7586",
+    "priceRange": "$$",
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Local Area"
+    },
+    "openingHours": ["Mo-Su 00:00-23:59"],
+    "sameAs": []
+  }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+  <!-- Navbar -->
+  <header class="fixed w-full top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+      <a href="#" class="flex items-center gap-3" aria-label="SplashFix Plumbing home">
+        <img src="images/plumb_logo.jpg" alt="SplashFix logo" class="w-10 h-10 rounded-md object-cover" />
+        <span class="text-2xl font-extrabold gradient-text">SplashFix Plumbing</span>
+      </a>
+      <nav class="space-x-6 hidden md:flex items-center">
+        <a href="#services" class="hover:text-cyan-600 transition font-medium">Services</a>
+        <a href="#why-us" class="hover:text-cyan-600 transition font-medium">Why Us</a>
+        <a href="#portfolio" class="hover:text-cyan-600 transition font-medium">Gallery</a>
+        <a href="#contact" class="hover:text-cyan-600 transition font-medium">Contact</a>
+        <a href="tel:+15551237586" class="ml-4 px-4 py-2 rounded-xl bg-cyan-500 text-white font-semibold shadow hover:bg-cyan-600 transition">Call (555) 123‑PLUMB</a>
+      </nav>
+      <!-- Mobile menu button -->
+      <button onclick="toggleMenu()" class="md:hidden text-2xl" aria-label="Toggle menu">☰</button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <nav class="flex flex-col space-y-2 p-4">
+        <a href="#services" class="hover:text-cyan-600 transition py-2" onclick="toggleMenu()">Services</a>
+        <a href="#why-us" class="hover:text-cyan-600 transition py-2" onclick="toggleMenu()">Why Us</a>
+        <a href="#portfolio" class="hover:text-cyan-600 transition py-2" onclick="toggleMenu()">Gallery</a>
+        <a href="#contact" class="hover:text-cyan-600 transition py-2" onclick="toggleMenu()">Contact</a>
+        <a href="tel:+15551237586" class="mt-2 px-4 py-3 rounded-xl bg-cyan-500 text-white font-semibold text-center" onclick="toggleMenu()">Call (555) 123‑PLUMB</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="relative h-[500px] flex items-center justify-center text-center text-white bg-fixed bg-cover bg-center" style="background-image: url('images/plumber.jpg');">
-    <div class="absolute inset-0 bg-black/60"></div>
-    <div class="relative z-10 px-6">
-      <h1 class="text-4xl md:text-5xl font-bold animate-fade-in">Reliable Plumbing, Anytime 🚰</h1>
-      <p class="mt-4 text-lg md:text-xl animate-fade-in-delay">Fast, Affordable, Professional Service</p>
-      <a href="https://wa.me/+27765346323" class="mt-6 inline-block bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold shadow-md hover:bg-yellow-300 transition animate-bounce">WhatsApp Us Now</a>
+  <!-- Hero -->
+  <section class="pt-32 pb-20 bg-gradient-to-br from-cyan-500 via-blue-500 to-blue-600 text-white relative overflow-hidden">
+    <!-- floating shapes -->
+    <div class="absolute -top-20 -left-20 w-72 h-72 bg-white/10 rounded-full blur-3xl animate-pulse"></div>
+    <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse"></div>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center px-6 relative z-10">
+      <div>
+        <h2 class="text-5xl md:text-6xl font-extrabold leading-tight">Your Plumbing <span class="text-yellow-300">Emergency</span> Experts</h2>
+        <p class="mt-6 text-lg text-blue-50">24/7 professional plumbing services for residential and commercial properties. We fix it right, the first time.</p>
+        <div class="mt-8 flex gap-4 flex-wrap">
+          <a href="tel:+15551237586" class="px-6 py-3 bg-white text-blue-600 font-semibold rounded-2xl shadow-lg hover:scale-105 transition">
+            Call Now
+          </a>
+          <a href="#portfolio" class="px-6 py-3 border border-white/50 rounded-2xl hover:bg-white/20 transition">
+            See Recent Jobs
+          </a>
+        </div>
+      </div>
+      <div class="relative">
+        <img src="images/plumber.jpg" loading="lazy" class="rounded-2xl shadow-2xl transform hover:scale-105 transition" alt="Professional plumber at work">
+        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-yellow-400 rounded-full blur-2xl opacity-60"></div>
+      </div>
     </div>
   </section>
 
   <!-- Services -->
-  <section id="services" class="max-w-6xl mx-auto py-16 px-6">
-    <h2 class="text-3xl font-bold text-center text-cyan-700 mb-10">Our Services</h2>
-    <div class="grid md:grid-cols-3 gap-8">
-      
-      <div class="bg-cyan-50 rounded-xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-2">
-        <i class="fa fa-tint text-cyan-700 text-4xl mb-4"></i>
-        <h3 class="text-xl font-semibold mb-2">Leak Repairs</h3>
-        <p class="text-gray-600">Quick and affordable leak fixes to save water and money.</p>
-        <img src="images/repair.jpg" alt="Leak Repairs" class="mt-4 rounded-lg shadow">
+  <section id="services" class="py-24 max-w-7xl mx-auto px-6">
+    <h3 class="text-4xl font-bold text-center mb-16">Our Services</h3>
+    <div class="grid md:grid-cols-3 gap-10">
+      <div class="bg-white p-0 rounded-2xl shadow-lg overflow-hidden hover:-translate-y-2 transition">
+        <img src="images/emergency.png" alt="Emergency plumbing" class="w-full h-40 object-cover" loading="lazy" />
+        <div class="p-8">
+          <h4 class="text-2xl font-semibold mb-3">Emergency Repairs</h4>
+          <p class="text-gray-600">24/7 response for burst pipes, leaks, overflowing toilets, and more.</p>
+        </div>
       </div>
-
-      <div class="bg-cyan-50 rounded-xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-2">
-        <i class="fa fa-wrench text-cyan-700 text-4xl mb-4"></i>
-        <h3 class="text-xl font-semibold mb-2">Drain Unclogging</h3>
-        <p class="text-gray-600">Fast unclogging services for kitchens, bathrooms, and more.</p>
-        <img src="images/unclog.jpg" alt="Drain Unclogging" class="mt-4 rounded-lg shadow">
+      <div class="bg-white p-0 rounded-2xl shadow-lg overflow-hidden hover:-translate-y-2 transition">
+        <img src="images/repair.jpg" alt="Installation and upgrades" class="w-full h-40 object-cover" loading="lazy" />
+        <div class="p-8">
+          <h4 class="text-2xl font-semibold mb-3">Installation & Upgrades</h4>
+          <p class="text-gray-600">New fixtures, water heaters, repiping, and full plumbing installations.</p>
+        </div>
       </div>
-
-      <div class="bg-cyan-50 rounded-xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-2">
-        <i class="fa fa-ambulance text-cyan-700 text-4xl mb-4"></i>
-        <h3 class="text-xl font-semibold mb-2">Emergency Callouts</h3>
-        <p class="text-gray-600">24/7 emergency service when you need it most.</p>
-        <img src="images/plumber.jpg" alt="Emergency Callouts" class="mt-4 rounded-lg shadow">
+      <div class="bg-white p-0 rounded-2xl shadow-lg overflow-hidden hover:-translate-y-2 transition">
+        <img src="images/unclog.jpg" alt="Maintenance and cleaning" class="w-full h-40 object-cover" loading="lazy" />
+        <div class="p-8">
+          <h4 class="text-2xl font-semibold mb-3">Maintenance & Cleaning</h4>
+          <p class="text-gray-600">Drain cleaning, camera inspections, and preventative maintenance.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Call To Action -->
-  <section class="bg-yellow-400 text-black py-12 text-center">
-    <h2 class="text-2xl font-bold">🚨 Special Offer!</h2>
-    <p class="mt-2 text-lg">First 5 customers get a plumbing service from just <span class="font-bold">R500</span> within 48 hours!</p>
-    <a href="https://wa.me/+27765346323" class="mt-4 inline-block bg-black text-white px-6 py-3 rounded-lg shadow hover:bg-gray-800 transition">Claim Offer Now</a>
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-24 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-4xl font-bold text-center mb-12">What Our Customers Say</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl shadow p-6">
+          <p class="text-gray-700">“They arrived within an hour and fixed a serious leak. Professional and friendly!”</p>
+          <div class="flex items-center gap-3 mt-6">
+            <div class="w-10 h-10 rounded-full bg-cyan-100 flex items-center justify-center font-bold text-cyan-700">AK</div>
+            <div>
+              <p class="font-semibold">A. Khan</p>
+              <p class="text-sm text-gray-500">Homeowner</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow p-6">
+          <p class="text-gray-700">“Upfront pricing and great workmanship on our new water heater install.”</p>
+          <div class="flex items-center gap-3 mt-6">
+            <div class="w-10 h-10 rounded-full bg-cyan-100 flex items-center justify-center font-bold text-cyan-700">LM</div>
+            <div>
+              <p class="font-semibold">L. Moyo</p>
+              <p class="text-sm text-gray-500">Landlord</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow p-6">
+          <p class="text-gray-700">“Quick drain cleaning saved our restaurant’s dinner rush. Highly recommend.”</p>
+          <div class="flex items-center gap-3 mt-6">
+            <div class="w-10 h-10 rounded-full bg-cyan-100 flex items-center justify-center font-bold text-cyan-700">TS</div>
+            <div>
+              <p class="font-semibold">T. Sithole</p>
+              <p class="text-sm text-gray-500">Restaurant Owner</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-4xl font-bold text-center mb-12">Transparent Pricing</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+          <h4 class="text-xl font-semibold mb-2">Drain Unclogging</h4>
+          <p class="text-4xl font-extrabold text-gray-900 mb-2">R 99<span class="text-base font-semibold text-gray-500">+</span></p>
+          <p class="text-gray-600 mb-6">Includes assessment and standard unclogging. Same-day service available.</p>
+          <ul class="text-sm text-gray-600 space-y-2 mb-6 list-disc list-inside">
+            <li>Kitchen, bathroom, shower drains</li>
+            <li>Basic camera inspection</li>
+            <li>No hidden fees</li>
+          </ul>
+          <a href="#contact" class="block text-center px-4 py-3 rounded-xl bg-cyan-500 text-white font-semibold hover:bg-cyan-600 transition">Book Now</a>
+        </div>
+        <div class="rounded-2xl border-2 border-cyan-500 bg-white p-8 shadow-lg">
+          <span class="inline-block text-xs uppercase tracking-wide bg-cyan-100 text-cyan-700 px-2 py-1 rounded mb-3">Most Popular</span>
+          <h4 class="text-xl font-semibold mb-2">Leak Repair</h4>
+          <p class="text-4xl font-extrabold text-gray-900 mb-2">R 149<span class="text-base font-semibold text-gray-500">+</span></p>
+          <p class="text-gray-600 mb-6">Fast diagnosis and repair for common leaks. Materials billed separately.</p>
+          <ul class="text-sm text-gray-600 space-y-2 mb-6 list-disc list-inside">
+            <li>Same-day availability</li>
+            <li>Upfront pricing</li>
+            <li>Warranty on labor</li>
+          </ul>
+          <a href="#contact" class="block text-center px-4 py-3 rounded-xl bg-cyan-500 text-white font-semibold hover:bg-cyan-600 transition">Book Now</a>
+        </div>
+        <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+          <h4 class="text-xl font-semibold mb-2">Water Heater Install</h4>
+          <p class="text-4xl font-extrabold text-gray-900 mb-2">R 799<span class="text-base font-semibold text-gray-500">+</span></p>
+          <p class="text-gray-600 mb-6">Professional installation of tank or tankless units. Free disposal of old unit.</p>
+          <ul class="text-sm text-gray-600 space-y-2 mb-6 list-disc list-inside">
+            <li>Code-compliant install</li>
+            <li>Licensed & insured</li>
+            <li>Manufacturer warranty</li>
+          </ul>
+          <a href="#contact" class="block text-center px-4 py-3 rounded-xl bg-cyan-500 text-white font-semibold hover:bg-cyan-600 transition">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="why-us" class="py-24 bg-gray-100">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 px-6 items-center">
+      <img src="images/plumb_logo.jpg" loading="lazy" class="rounded-2xl shadow-xl hover:scale-105 transition" alt="SplashFix professional team">
+      <div>
+        <h3 class="text-4xl font-bold mb-6 text-gray-900">Why Choose SplashFix?</h3>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <span class="text-2xl text-cyan-600">✓</span>
+            <div>
+              <h4 class="font-semibold text-lg">15+ Years Experience</h4>
+              <p class="text-gray-600">Trusted by thousands of homeowners and businesses</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-2xl text-cyan-600">✓</span>
+            <div>
+              <h4 class="font-semibold text-lg">Licensed & Insured</h4>
+              <p class="text-gray-600">Fully certified professionals with comprehensive coverage</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-2xl text-cyan-600">✓</span>
+            <div>
+              <h4 class="font-semibold text-lg">Same-Day Service</h4>
+              <p class="text-gray-600">Emergency calls handled with priority and care</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-2xl text-cyan-600">✓</span>
+            <div>
+              <h4 class="font-semibold text-lg">Upfront Pricing</h4>
+              <p class="text-gray-600">No hidden fees, transparent quotes</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="py-24 max-w-7xl mx-auto px-6">
+    <h3 class="text-4xl font-bold text-center mb-16">Recent Projects</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+        <img src="images/repair.jpg" loading="lazy" class="w-full h-64 object-cover group-hover:scale-110 transition" alt="Repair work">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+          <h4 class="text-white font-semibold">Emergency Repairs</h4>
+        </div>
+      </div>
+      <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+        <img src="images/unclog.jpg" loading="lazy" class="w-full h-64 object-cover group-hover:scale-110 transition" alt="Drain unclogging">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+          <h4 class="text-white font-semibold">Drain Cleaning</h4>
+        </div>
+      </div>
+      <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+        <img src="images/emergency.png" loading="lazy" class="w-full h-64 object-cover group-hover:scale-110 transition" alt="Emergency service">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+          <h4 class="text-white font-semibold">24/7 Response</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 bg-gradient-to-br from-cyan-500 via-blue-500 to-blue-600 text-white text-center relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full opacity-10"></div>
+    <div class="max-w-4xl mx-auto relative z-10 px-6">
+      <h3 class="text-4xl font-bold mb-6">Emergency? We're Here 24/7</h3>
+      <p class="mb-4 text-lg text-blue-50">Call us anytime for urgent plumbing issues or to schedule an appointment.</p>
+      
+      <div class="mb-10 text-center">
+        <a href="tel:+15551237586" class="text-5xl font-extrabold mb-2 inline-block hover:opacity-90">(555) 123-PLUMB</a>
+        <p class="text-blue-100">or</p>
+      </div>
+
+      <form class="bg-white/10 backdrop-blur-md p-8 rounded-2xl max-w-md mx-auto mb-6" id="contact-form">
+        <input type="text" name="name" placeholder="Your Name" required class="w-full mb-4 p-3 rounded-lg text-gray-900" aria-label="Name">
+        <input type="email" name="email" placeholder="Your Email" required class="w-full mb-4 p-3 rounded-lg text-gray-900" aria-label="Email">
+        <textarea name="message" placeholder="Describe Your Issue" rows="4" required class="w-full mb-4 p-3 rounded-lg text-gray-900" aria-label="Message"></textarea>
+        <button type="submit" class="w-full px-8 py-3 bg-white text-blue-600 font-semibold rounded-2xl shadow-lg hover:scale-105 transition">
+          Request Service
+        </button>
+      </form>
+      <p class="text-blue-100">Prefer email? <a class="underline font-medium text-white hover:opacity-90" href="mailto:hello@splashfix.com">hello@splashfix.com</a></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 bg-gray-100">
+    <div class="max-w-4xl mx-auto px-6">
+      <h3 class="text-4xl font-bold text-center mb-10">Frequently Asked Questions</h3>
+      <div class="space-y-4" role="list">
+        <div class="bg-white rounded-xl shadow">
+          <button class="w-full text-left p-5 font-semibold flex justify-between items-center faq-toggle" aria-expanded="false">
+            Do you offer same-day service?
+            <span class="text-xl">+</span>
+          </button>
+          <div class="px-5 pb-5 hidden text-gray-600">Yes. We prioritize emergencies and often arrive within hours.</div>
+        </div>
+        <div class="bg-white rounded-xl shadow">
+          <button class="w-full text-left p-5 font-semibold flex justify-between items-center faq-toggle" aria-expanded="false">
+            Are your plumbers licensed and insured?
+            <span class="text-xl">+</span>
+          </button>
+          <div class="px-5 pb-5 hidden text-gray-600">Absolutely. Our team is fully licensed and insured for your peace of mind.</div>
+        </div>
+        <div class="bg-white rounded-xl shadow">
+          <button class="w-full text-left p-5 font-semibold flex justify-between items-center faq-toggle" aria-expanded="false">
+            What areas do you service?
+            <span class="text-xl">+</span>
+          </button>
+          <div class="px-5 pb-5 hidden text-gray-600">We service the surrounding metro area. Call to confirm availability.</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-cyan-600 text-white text-center py-6 mt-10">
-    <p>📍 45 Market Street, Pretoria | 📞 012-444-5678</p>
-    <p>&copy; 2025 SplashFix Plumbing</p>
+  <footer class="bg-gray-900 py-16 text-gray-300">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <img src="images/plumb_logo.jpg" alt="SplashFix logo" class="w-10 h-10 rounded-md object-cover" />
+          <span class="text-xl font-extrabold">SplashFix Plumbing</span>
+        </div>
+        <p class="text-gray-400">Fast, reliable plumbing services 24/7. Licensed and insured.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Company</h4>
+        <ul class="space-y-2">
+          <li><a href="#services" class="hover:text-white">Services</a></li>
+          <li><a href="#why-us" class="hover:text-white">Why Us</a></li>
+          <li><a href="#portfolio" class="hover:text-white">Gallery</a></li>
+          <li><a href="#pricing" class="hover:text-white">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Contact</h4>
+        <ul class="space-y-2">
+          <li><a href="tel:+15551237586" class="hover:text-white">(555) 123‑PLUMB</a></li>
+          <li><a href="mailto:hello@splashfix.com" class="hover:text-white">hello@splashfix.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Follow</h4>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white" aria-label="Facebook">Facebook</a>
+          <a href="#" class="hover:text-white" aria-label="Instagram">Instagram</a>
+          <a href="#" class="hover:text-white" aria-label="Google">Google Reviews</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 mt-10 text-center text-gray-500">© 2025 SplashFix Plumbing. All rights reserved.</div>
   </footer>
 
-  <!-- Animations -->
-  <style>
-    @keyframes fade-in { from {opacity: 0; transform: translateY(20px);} to {opacity: 1; transform: translateY(0);} }
-    .animate-fade-in { animation: fade-in 1s ease-out forwards; }
-    .animate-fade-in-delay { animation: fade-in 1.5s ease-out forwards; opacity:0; }
-  </style>
+  <!-- Floating actions -->
+  <a href="tel:+15551237586" class="fixed bottom-6 right-6 z-50 px-5 py-4 rounded-full shadow-2xl bg-cyan-500 text-white font-semibold hover:bg-cyan-600 transition" aria-label="Call SplashFix">Call Now</a>
+  <button id="to-top" class="fixed bottom-6 right-36 z-50 p-3 rounded-full shadow bg-white text-gray-700 hover:bg-gray-100 transition opacity-0 pointer-events-none" aria-label="Back to top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">↑</button>
+
+  <!-- Lightweight behaviors -->
+  <script>
+    // Contact form fake submit with toast
+    const form = document.getElementById('contact-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const toast = document.createElement('div');
+        toast.textContent = 'Thanks! We\'ll reach out shortly.';
+        toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-green-600 text-white px-4 py-2 rounded-xl shadow';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+        form.reset();
+      });
+    }
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const panel = btn.nextElementSibling;
+        panel.classList.toggle('hidden');
+      });
+    });
+  </script>
 </body>
 </html>
